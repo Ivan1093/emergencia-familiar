@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Información de Emergencia</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+<div class="card">
+<div class="alert">
+⚠️ Si este menor está perdido o necesita ayuda, por favor contacte a su familia.<br><br>
+⚠️ If this child is lost or needs assistance, please contact the family.
+</div>
+<img id="foto" class="photo" src="" alt="Foto del menor">
+<h1 id="nombre"></h1>
+<p class="edad" id="edad"></p>
+<div class="section">
+<h2>Información Médica / Medical Information</h2>
+<div class="info-box">
+Sin alergias conocidas.<br>
+Sin condiciones médicas conocidas.<br><br>
+No known allergies.<br>
+No known medical conditions.
+</div>
+</div>
+<div class="section">
+<h2>Contacto de Emergencia</h2>
+<a class="btn call" href="tel:+525547065406">📞 Llamar a Iván Rivera</a>
+<a class="btn whatsapp" href="https://wa.me/525547065406?text=Hola,%20encontr%C3%A9%20a%20su%20hijo/a.">💬 Enviar mensaje a Iván</a>
+</div>
+<div class="footer">Gracias por ayudar.<br>Thank you for helping.</div>
+</div></div>
+<script>
+const menores={
+dylan:{nombre:"Dylan",edad:"11 años / years old",foto:"dylan.jpg"},
+natalia:{nombre:"Natalia",edad:"5 años / years old",foto:"natalia.jpg"}
+};
+const params=new URLSearchParams(window.location.search);
+const id=params.get("id");
+if(menores[id]){
+document.getElementById("nombre").textContent=menores[id].nombre;
+document.getElementById("edad").textContent=menores[id].edad;
+document.getElementById("foto").src=menores[id].foto;
+}
+</script>
+</body>
+</html>
