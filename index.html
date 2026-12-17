@@ -3,46 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#145a73">
 <title>Información de Emergencia</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="container">
-<div class="card">
-<div class="alert">
-⚠️ Si este menor está perdido o necesita ayuda, por favor contacte a su familia.<br><br>
-⚠️ If this child is lost or needs assistance, please contact the family.
+  <div class="card">
+    <div class="alert">
+      ⚠️ Si este menor está perdido o necesita ayuda, por favor contacte a su familia.<br><br>
+      ⚠️ If this child is lost or needs assistance, please contact the family.
+    </div>
+    <img id="foto" class="photo" src="" alt="Foto del menor">
+    <h1 id="nombre"></h1>
+    <p class="edad" id="edad"></p>
+
+    <div class="section">
+      <h2>Información Médica / Medical Information</h2>
+      <div class="info-box" id="medica"></div>
+    </div>
+
+    <div class="section">
+      <h2>Contacto de Emergencia / Emergency Contact</h2>
+      <a class="btn call" id="llamar" href="">📞 Llamar</a>
+      <a class="btn whatsapp" id="whatsapp" href="" target="_blank" rel="noopener">💬 Enviar mensaje por WhatsApp</a>
+    </div>
+
+    <div class="section" style="text-align:center">
+      <h2>Acceso rápido / Quick access</h2>
+      <img id="qr" alt="Código QR de esta ficha" width="180" height="180" style="display:block;margin:10px auto">
+      <p style="font-size:13px;color:#666">Escanea este código para abrir esta ficha.</p>
+    </div>
+    <div class="footer">Gracias por ayudar.<br>Thank you for helping.</div>
+  </div>
 </div>
-<img id="foto" class="photo" src="" alt="Foto del menor">
-<h1 id="nombre"></h1>
-<p class="edad" id="edad"></p>
-<div class="section">
-<h2>Información Médica / Medical Information</h2>
-<div class="info-box">
-Sin alergias conocidas.<br>
-Sin condiciones médicas conocidas.<br><br>
-No known allergies.<br>
-No known medical conditions.
-</div>
-</div>
-<div class="section">
-<h2>Contacto de Emergencia</h2>
-<a class="btn call" href="tel:+525547065406">📞 Llamar a Iván Rivera</a>
-<a class="btn whatsapp" href="https://wa.me/525547065406?text=Hola,%20encontr%C3%A9%20a%20su%20hijo/a.">💬 Enviar mensaje a Iván</a>
-</div>
-<div class="footer">Gracias por ayudar.<br>Thank you for helping.</div>
-</div></div>
 <script>
-const menores={
-dylan:{nombre:"Dylan",edad:"11 años / years old",foto:"dylan.jpg"},
-natalia:{nombre:"Natalia",edad:"5 años / years old",foto:"natalia.jpg"}
+const menores = {
+  dylan: {
+    nombre: "Dylan",
+    edad: "11 años / years old",
+    foto: "dylan.jpg",
+    alergias: "Sin alergias conocidas / No known allergies",
+    condiciones: "Sin condiciones médicas conocidas / No known medical conditions",
+    sangre: "",
+    contacto: "Iván Rivera",
+    telefono: "+525547065406"
+  },
+  natalia: {
+    nombre: "Natalia",
+    edad: "5 años / years old",
+    foto: "natalia.jpg",
+    alergias: "Sin alergias conocidas / No known allergies",
+    condiciones: "Sin condiciones médicas conocidas / No known medical conditions",
+    sangre: "",
+    contacto: "Iván Rivera",
+    telefono: "+525547065406"
+  },
+  mauro: {
+    nombre: "Mauro Isaías",
+    edad: "9 años",
+    foto: "mauro.jpg",
+    alergias: "Sin alergias reportadas",
+    condiciones: "Sin condiciones médicas reportadas",
+    sangre: "O+",
+    contacto: "Guadalupe Cruz",
+    telefono: "+525566316878"
+  },
+  alan: {
+    nombre: "Alan Josue",
+    edad: "6 años",
+    foto: "alan.jpg",
+    alergias: "Sin alergias reportadas",
+    condiciones: "Sin condiciones médicas reportadas",
+    sangre: "O+",
+    contacto: "Guadalupe Cruz",
+    telefono: "+525566316878"
+  }
 };
-const params=new URLSearchParams(window.location.search);
-const id=params.get("id");
-if(menores[id]){
-document.getElementById("nombre").textContent=menores[id].nombre;
-document.getElementById("edad").textContent=menores[id].edad;
-document.getElementById("foto").src=menores[id].foto;
+
+const id = new URLSearchParams(window.location.search).get("id");
+const menor = menores[id];
+if (menor) {
+  document.getElementById("foto").src = menor.foto;
+  document.getElementById("nombre").textContent = menor.nombre;
+  document.getElementById("edad").textContent = menor.edad;
+  document.getElementById("medica").innerHTML =
+    "<strong>Alergias / Allergies:</strong> " + menor.alergias +
+    "<br><strong>Condiciones / Conditions:</strong> " + menor.condiciones +
+    (menor.sangre ? "<br><strong>Tipo de sangre / Blood type:</strong> " + menor.sangre : "");
+  const tel = menor.telefono;
+  document.getElementById("llamar").href = "tel:" + tel;
+  document.getElementById("llamar").textContent = "📞 Llamar a " + menor.contacto;
+  document.getElementById("whatsapp").href =
+    "https://wa.me/" + tel.replace("+", "") +
+    "?text=" + encodeURIComponent("Hola, encontré al menor y necesito comunicarme con su familia.");
+  document.getElementById("whatsapp").textContent = "💬 Enviar mensaje a " + menor.contacto;
+  const pageUrl = window.location.origin + window.location.pathname + "?id=" + encodeURIComponent(id);
+  document.getElementById("qr").src =
+    "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(pageUrl);
+} else {
+  document.querySelector(".card").innerHTML =
+    "<h1>Ficha no encontrada</h1><p>Verifica el código QR o el enlace.</p>";
 }
 </script>
 </body>
